@@ -1,4 +1,4 @@
--- Pumzi: core schema.
+-- Pollutrack: core schema.
 -- Deliberately smaller than a production schema -- no wards/population
 -- table, no auth-gated roles. See README "known hackathon-scope
 -- simplifications" for why.
@@ -118,10 +118,19 @@ create policy "hotspot status is publicly updatable (demo scope)" on hotspots
 -- plain lat/lon doubles, not a geography column, so nothing downstream
 -- has to parse WKB/GeoJSON.
 -- ---------------------------------------------------------------------
+-- min_points defaults to 1, not the more statistically conventional 2+,
+-- on purpose: with 2+, a single citizen report with no corroborating
+-- reading nearby is DBSCAN "noise" and gets silently dropped -- it never
+-- becomes a hotspot at all. For a demo where one submitted photo should
+-- visibly show up, that's the wrong default. With 1, every reading forms
+-- at least its own single-point hotspot, and still merges with nearby
+-- readings into one cluster via the same eps-distance logic. The
+-- trade-off: "hotspot" now sometimes means one report, not a
+-- corroborated cluster -- worth saying out loud to judges, not hiding.
 create or replace function cluster_readings(
   window_hours int default 6,
   eps_meters numeric default 800,
-  min_points int default 2
+  min_points int default 1
 )
 returns table (
   cluster_id int,
