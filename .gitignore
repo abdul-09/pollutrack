@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+supabase/.branches
+supabase/.temp
+*.log
+.ipynb_checkpoints/
+plan.md
+PROMPT.md
+.vercel

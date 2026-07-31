@@ -1,0 +1,29 @@
+project_id = "pumzi"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[functions.citizen-report]
+verify_jwt = false
+
+[functions.ingest-openaq]
+verify_jwt = false
+
+[functions.compute-hotspots]
+verify_jwt = false
+
+# No cron scheduling configured -- out of scope for the hackathon build
+# (see README/plan.md). Trigger compute-hotspots manually or with a curl
+# loop during a demo:
+#   curl -X POST "https://<project-ref>.supabase.co/functions/v1/compute-hotspots" \
+#     -H "Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>"
